@@ -1,5 +1,5 @@
 {
-  "lastModified": 1796307182167,
+  "lastModified": 1796393432840,
   "projectUsages": [
     {
       "version": "3.4.8",
@@ -6733,15 +6733,15 @@
         "Card": [
           {
             "filePath": "src/containers/Rubric/index.jsx",
-            "line": 32,
+            "line": 30,
             "column": 6,
-            "index": 724
+            "index": 635
           },
           {
             "filePath": "src/containers/ResponseDisplay/index.jsx",
-            "line": 68,
-            "column": 14,
-            "index": 2104
+            "line": 61,
+            "column": 12,
+            "index": 2185
           },
           {
             "filePath": "src/containers/ResponseDisplay/SubmissionFiles.jsx",
@@ -6759,29 +6759,29 @@
         "Card.Section": [
           {
             "filePath": "src/containers/Rubric/index.jsx",
-            "line": 33,
+            "line": 31,
             "column": 8,
-            "index": 771
+            "index": 682
           },
           {
             "filePath": "src/containers/ResponseDisplay/index.jsx",
-            "line": 69,
-            "column": 16,
-            "index": 2161
+            "line": 62,
+            "column": 14,
+            "index": 2240
           }
         ],
         "StatefulButton": [
           {
             "filePath": "src/containers/Rubric/index.jsx",
-            "line": 42,
+            "line": 40,
             "column": 12,
-            "index": 1136
+            "index": 1047
           },
           {
             "filePath": "src/containers/ResponseDisplay/FileDownload.jsx",
             "line": 25,
-            "column": 2,
-            "index": 677
+            "column": 4,
+            "index": 534
           }
         ],
         "Form.Group": [
@@ -6789,19 +6789,19 @@
             "filePath": "src/containers/Rubric/RubricFeedback.jsx",
             "line": 40,
             "column": 4,
-            "index": 857
+            "index": 1028
           },
           {
             "filePath": "src/containers/CriterionContainer/index.jsx",
-            "line": 23,
+            "line": 21,
             "column": 4,
-            "index": 612
+            "index": 664
           },
           {
             "filePath": "src/containers/CriterionContainer/CriterionFeedback.jsx",
-            "line": 47,
+            "line": 51,
             "column": 4,
-            "index": 1052
+            "index": 1297
           },
           {
             "filePath": "src/components/FilePreview/BaseRenderers/PDFRenderer.jsx",
@@ -6815,19 +6815,19 @@
             "filePath": "src/containers/Rubric/RubricFeedback.jsx",
             "line": 41,
             "column": 6,
-            "index": 876
+            "index": 1047
           },
           {
             "filePath": "src/containers/CriterionContainer/index.jsx",
-            "line": 24,
+            "line": 22,
             "column": 6,
-            "index": 631
+            "index": 683
           },
           {
             "filePath": "src/containers/CriterionContainer/ReviewCriterion.jsx",
-            "line": 19,
-            "column": 10,
-            "index": 573
+            "line": 20,
+            "column": 12,
+            "index": 625
           },
           {
             "filePath": "src/components/FilePreview/BaseRenderers/PDFRenderer.jsx",
@@ -6847,13 +6847,13 @@
             "filePath": "src/containers/Rubric/RubricFeedback.jsx",
             "line": 49,
             "column": 6,
-            "index": 1144
+            "index": 1315
           },
           {
             "filePath": "src/containers/CriterionContainer/CriterionFeedback.jsx",
-            "line": 48,
+            "line": 52,
             "column": 6,
-            "index": 1093
+            "index": 1338
           },
           {
             "filePath": "src/components/FilePreview/BaseRenderers/PDFRenderer.jsx",
@@ -6865,41 +6865,41 @@
         "useMediaQuery": [
           {
             "filePath": "src/containers/ReviewModal/index.jsx",
-            "line": 30,
+            "line": 28,
             "column": 19,
-            "index": 777
+            "index": 688
           }
         ],
         "FullscreenModal": [
           {
             "filePath": "src/containers/ReviewModal/index.jsx",
-            "line": 33,
+            "line": 31,
             "column": 4,
-            "index": 841
+            "index": 752
           }
         ],
         "Truncate": [
           {
             "filePath": "src/containers/ReviewModal/index.jsx",
-            "line": 34,
+            "line": 32,
             "column": 24,
-            "index": 882
+            "index": 793
           }
         ],
         "Row": [
           {
             "filePath": "src/containers/ReviewModal/ReviewContent.jsx",
             "line": 22,
-            "column": 4,
-            "index": 625
+            "column": 8,
+            "index": 619
           }
         ],
         "Col": [
           {
             "filePath": "src/containers/ReviewModal/ReviewContent.jsx",
             "line": 23,
-            "column": 6,
-            "index": 665
+            "column": 10,
+            "index": 663
           }
         ],
         "Button": [
@@ -6917,15 +6917,15 @@
           },
           {
             "filePath": "src/containers/ReviewActions/index.jsx",
-            "line": 45,
-            "column": 12,
-            "index": 1377
+            "line": 40,
+            "column": 14,
+            "index": 1436
           },
           {
             "filePath": "src/containers/ReviewActions/components/StartGradingButton/index.jsx",
-            "line": 28,
+            "line": 26,
             "column": 6,
-            "index": 630
+            "index": 543
           },
           {
             "filePath": "src/containers/ResponseDisplay/SubmissionFiles.jsx",
@@ -6948,8 +6948,8 @@
           {
             "filePath": "src/containers/ListView/ListError.jsx",
             "line": 27,
-            "column": 6,
-            "index": 570
+            "column": 8,
+            "index": 587
           },
           {
             "filePath": "src/containers/ListView/FilterStatusComponent.jsx",
@@ -7004,14 +7004,14 @@
           {
             "filePath": "src/containers/ListView/ListError.jsx",
             "line": 23,
-            "column": 2,
-            "index": 505
+            "column": 4,
+            "index": 514
           },
           {
             "filePath": "src/containers/DemoWarning/index.jsx",
-            "line": 18,
+            "line": 17,
             "column": 4,
-            "index": 447
+            "index": 398
           },
           {
             "filePath": "src/components/FilePreview/Banners/LoadingBanner.jsx",
@@ -7036,14 +7036,14 @@
           {
             "filePath": "src/containers/ListView/ListError.jsx",
             "line": 25,
-            "column": 10,
-            "index": 543
+            "column": 12,
+            "index": 556
           },
           {
             "filePath": "src/containers/DemoWarning/index.jsx",
-            "line": 21,
+            "line": 20,
             "column": 12,
-            "index": 523
+            "index": 474
           },
           {
             "filePath": "src/components/FilePreview/Banners/ErrorBanner.jsx",
@@ -7062,14 +7062,14 @@
           {
             "filePath": "src/containers/ListView/ListError.jsx",
             "line": 32,
-            "column": 4,
-            "index": 696
+            "column": 6,
+            "index": 725
           },
           {
             "filePath": "src/containers/DemoWarning/index.jsx",
-            "line": 23,
+            "line": 22,
             "column": 6,
-            "index": 541
+            "index": 492
           },
           {
             "filePath": "src/components/FilePreview/Banners/ErrorBanner.jsx",
@@ -7081,9 +7081,9 @@
         "ActionRow": [
           {
             "filePath": "src/containers/ReviewActions/index.jsx",
-            "line": 27,
-            "column": 4,
-            "index": 754
+            "line": 22,
+            "column": 6,
+            "index": 777
           },
           {
             "filePath": "src/components/ConfirmModal.jsx",
@@ -7107,15 +7107,15 @@
         "IconButton": [
           {
             "filePath": "src/containers/ReviewActions/components/SubmissionNavigation.jsx",
-            "line": 27,
+            "line": 25,
             "column": 6,
-            "index": 678
+            "index": 640
           },
           {
             "filePath": "src/containers/ReviewActions/components/SubmissionNavigation.jsx",
-            "line": 42,
+            "line": 40,
             "column": 6,
-            "index": 1134
+            "index": 1090
           },
           {
             "filePath": "src/components/InfoPopover/index.jsx",
@@ -7139,9 +7139,9 @@
         "ChevronLeft": [
           {
             "filePath": "src/containers/ReviewActions/components/SubmissionNavigation.jsx",
-            "line": 32,
+            "line": 30,
             "column": 13,
-            "index": 864
+            "index": 816
           },
           {
             "filePath": "src/components/FilePreview/BaseRenderers/PDFRenderer.jsx",
@@ -7153,15 +7153,15 @@
         "Icon": [
           {
             "filePath": "src/containers/ReviewActions/components/SubmissionNavigation.jsx",
-            "line": 33,
+            "line": 31,
             "column": 16,
-            "index": 893
+            "index": 845
           },
           {
             "filePath": "src/containers/ReviewActions/components/SubmissionNavigation.jsx",
-            "line": 48,
+            "line": 46,
             "column": 16,
-            "index": 1346
+            "index": 1292
           },
           {
             "filePath": "src/containers/ResponseDisplay/SubmissionFiles.jsx",
@@ -7184,38 +7184,38 @@
           {
             "filePath": "src/containers/ResponseDisplay/FileDownload.jsx",
             "line": 29,
-            "column": 15,
-            "index": 797
+            "column": 17,
+            "index": 656
           },
           {
             "filePath": "src/containers/ResponseDisplay/FileDownload.jsx",
             "line": 30,
-            "column": 15,
-            "index": 849
+            "column": 17,
+            "index": 710
           },
           {
             "filePath": "src/containers/ResponseDisplay/FileDownload.jsx",
             "line": 31,
-            "column": 16,
-            "index": 909
+            "column": 18,
+            "index": 772
           },
           {
             "filePath": "src/containers/ResponseDisplay/FileDownload.jsx",
             "line": 32,
-            "column": 14,
-            "index": 957
+            "column": 16,
+            "index": 822
           },
           {
             "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
-            "line": 20,
-            "column": 6,
-            "index": 631
-          },
-          {
-            "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
-            "line": 26,
+            "line": 21,
             "column": 8,
-            "index": 946
+            "index": 666
+          },
+          {
+            "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
+            "line": 27,
+            "column": 10,
+            "index": 993
           },
           {
             "filePath": "src/components/InfoPopover/index.jsx",
@@ -7239,9 +7239,9 @@
         "ChevronRight": [
           {
             "filePath": "src/containers/ReviewActions/components/SubmissionNavigation.jsx",
-            "line": 47,
+            "line": 45,
             "column": 13,
-            "index": 1316
+            "index": 1262
           },
           {
             "filePath": "src/components/FilePreview/BaseRenderers/PDFRenderer.jsx",
@@ -7313,9 +7313,9 @@
           },
           {
             "filePath": "src/containers/ListView/SubmissionsTable.jsx",
-            "line": 74,
+            "line": 96,
             "column": 6,
-            "index": 2047
+            "index": 3014
           }
         ],
         "DataTable.Table": [
@@ -7327,9 +7327,9 @@
           },
           {
             "filePath": "src/containers/ListView/SubmissionsTable.jsx",
-            "line": 120,
+            "line": 117,
             "column": 8,
-            "index": 3477
+            "index": 3664
           }
         ],
         "Card.Footer": [
@@ -7365,17 +7365,17 @@
         "Container": [
           {
             "filePath": "src/containers/ListView/index.jsx",
-            "line": 34,
-            "column": 6,
-            "index": 911
+            "line": 25,
+            "column": 4,
+            "index": 767
           }
         ],
         "Spinner": [
           {
             "filePath": "src/containers/ListView/index.jsx",
-            "line": 47,
-            "column": 12,
-            "index": 1320
+            "line": 38,
+            "column": 10,
+            "index": 1150
           },
           {
             "filePath": "src/components/LoadingMessage.jsx",
@@ -7393,37 +7393,37 @@
         "DataTable.TableControlBar": [
           {
             "filePath": "src/containers/ListView/SubmissionsTable.jsx",
-            "line": 119,
+            "line": 116,
             "column": 8,
-            "index": 3439
+            "index": 3626
           }
         ],
         "DataTable.TableFooter": [
           {
             "filePath": "src/containers/ListView/SubmissionsTable.jsx",
-            "line": 121,
+            "line": 118,
             "column": 8,
-            "index": 3505
+            "index": 3692
           }
         ],
         "Hyperlink": [
           {
             "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
-            "line": 19,
-            "column": 4,
-            "index": 554
+            "line": 20,
+            "column": 6,
+            "index": 587
           },
           {
             "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
-            "line": 25,
-            "column": 6,
-            "index": 854
+            "line": 26,
+            "column": 8,
+            "index": 899
           },
           {
             "filePath": "src/containers/ListView/ListError.jsx",
             "line": 40,
-            "column": 12,
-            "index": 921
+            "column": 14,
+            "index": 966
           },
           {
             "filePath": "src/containers/ListView/EmptySubmission.jsx",
@@ -7435,17 +7435,17 @@
         "ArrowBack": [
           {
             "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
-            "line": 20,
-            "column": 17,
-            "index": 642
+            "line": 21,
+            "column": 19,
+            "index": 677
           }
         ],
         "Launch": [
           {
             "filePath": "src/containers/ListView/ListViewBreadcrumb.jsx",
-            "line": 26,
-            "column": 19,
-            "index": 957
+            "line": 27,
+            "column": 21,
+            "index": 1004
           }
         ],
         "DataTableContext.Provider": [
@@ -7459,25 +7459,25 @@
         "FormControlFeedback": [
           {
             "filePath": "src/containers/CriterionContainer/ReviewCriterion.jsx",
-            "line": 20,
-            "column": 10,
-            "index": 675
+            "line": 21,
+            "column": 12,
+            "index": 729
           }
         ],
         "Form.RadioSet": [
           {
             "filePath": "src/containers/CriterionContainer/RadioCriterion.jsx",
-            "line": 32,
+            "line": 36,
             "column": 4,
-            "index": 596
+            "index": 823
           }
         ],
         "Form.Radio": [
           {
             "filePath": "src/containers/CriterionContainer/RadioCriterion.jsx",
-            "line": 34,
+            "line": 38,
             "column": 8,
-            "index": 692
+            "index": 919
           }
         ],
         "Badge": [
