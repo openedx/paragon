@@ -1,5 +1,7 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import {
+  fireEvent, render, screen, waitFor,
+} from '@testing-library/react';
 import renderer from 'react-test-renderer';
 import userEvent from '@testing-library/user-event';
 
@@ -216,6 +218,29 @@ describe('<Collapsible />', () => {
       await userEvent.keyboard('{enter}'); // Open
       expect(screen.getByText(EXAMPLE_CONTENT)).toBeInTheDocument();
     });
+
+    it('opens on trigger space keyup', async () => {
+      screen.getAllByRole('button')[0].focus();
+      await userEvent.keyboard(' '); // Open
+      expect(screen.getByText(EXAMPLE_CONTENT)).toBeInTheDocument();
+    });
+
+    it('closes on trigger space keyup', async () => {
+      collapsible?.open();
+      screen.getAllByRole('button')[0].focus();
+      await userEvent.keyboard(' '); // Close
+      expect(screen.queryByText(EXAMPLE_CONTENT)).not.toBeInTheDocument();
+    });
+
+    it('prevents scrolling and does not toggle on space keydown', () => {
+      const trigger = screen.getAllByRole('button')[0];
+      trigger.focus();
+      // fireEvent returns false when the handler calls preventDefault.
+      expect(fireEvent.keyDown(trigger, { key: ' ' })).toBe(false);
+      expect(screen.queryByText(EXAMPLE_CONTENT)).not.toBeInTheDocument();
+      fireEvent.keyUp(trigger, { key: ' ' });
+      expect(screen.getByText(EXAMPLE_CONTENT)).toBeInTheDocument();
+    });
   });
 
   describe('Default Collapsible', () => {
@@ -257,12 +282,15 @@ describe('<Collapsible />', () => {
   });
 
   describe('Trigger', () => {
-    it('calls the onClick and onKeyDown props', async () => {
+    it('calls the onClick, onKeyDown and onKeyUp props', async () => {
       const onClick = jest.fn();
       const onKeyDown = jest.fn();
+      const onKeyUp = jest.fn();
       render(
         <Collapsible.Advanced>
-          <Collapsible.Trigger onClick={onClick} onKeyDown={onKeyDown}>Toggle</Collapsible.Trigger>
+          <Collapsible.Trigger onClick={onClick} onKeyDown={onKeyDown} onKeyUp={onKeyUp}>
+            Toggle
+          </Collapsible.Trigger>
         </Collapsible.Advanced>,
       );
       const trigger = screen.getByRole('button', { name: 'Toggle' });
@@ -273,6 +301,7 @@ describe('<Collapsible />', () => {
       trigger.focus();
       await userEvent.keyboard('{enter}');
       expect(onKeyDown).toHaveBeenCalled();
+      expect(onKeyUp).toHaveBeenCalledTimes(1);
     });
 
     it('does not throw when rendered outside of a Collapsible', async () => {
