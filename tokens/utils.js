@@ -363,7 +363,7 @@ function createIndexCssFile({ buildDir = path.resolve(__dirname, '../styles/css'
 
     // For theme variants, app variables.css files get @import'd from the
     // theme's index.css so app overrides flow into the theme bundle via
-    // build-scss's postCSS-import pass.
+    // build-scss's CSS @import bundling pass.
     const appsDir = path.join(buildDir, 'apps');
     const appCssFiles = (isThemeVariant && fs.existsSync(appsDir))
       ? getAllCssFiles(appsDir)
