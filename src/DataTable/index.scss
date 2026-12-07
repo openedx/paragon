@@ -271,6 +271,8 @@
 }
 
 .pgn__data-table-card-view {
+  // The wrapper's small font size is for the table, not for cards.
+  font-size: var(--pgn-typography-font-size-base);
   padding: 0 var(--pgn-spacing-data-table-padding-x);
 
   .pgn__data-table-card-view-default-skeleton-card-section {
