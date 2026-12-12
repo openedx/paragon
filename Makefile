@@ -9,8 +9,8 @@ build:
 	$(MAKE) clean
 	$(MAKE) build-incremental
 
-# Rebuilds only the parts whose sources changed. Avoids redoing stylesheet
-# compilation unnecessarily during watch rebuilds when only JS/TS files changed.
+# Rebuilds only the parts whose sources changed, so a watch rebuild does not
+# redo the stylesheets on every component edit.
 .PHONY: build-incremental
 build-incremental: build-js build-scss
 
