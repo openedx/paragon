@@ -1,4 +1,4 @@
-import React, { useContext, useCallback } from 'react';
+import React, { useContext, useCallback, useRef } from 'react';
 
 import { CollapsibleContext } from './CollapsibleAdvanced';
 
@@ -15,10 +15,12 @@ export interface CollapsibleTriggerProps extends React.ComponentPropsWithoutRef<
   onClick?: (e: React.MouseEvent) => void;
   /** Callback fired when a key is pressed. */
   onKeyDown?: (e: React.KeyboardEvent) => void;
+  /** Callback fired when a key is released. */
+  onKeyUp?: (e: React.KeyboardEvent) => void;
 }
 
 function CollapsibleTrigger({
-  tag = 'div', children, openOnly = false, closeOnly = false, onClick, onKeyDown, ...props
+  tag = 'div', children, openOnly = false, closeOnly = false, onClick, onKeyDown, onKeyUp, ...props
 }: CollapsibleTriggerProps) {
   const context = useContext(CollapsibleContext);
   const {
@@ -26,6 +28,8 @@ function CollapsibleTrigger({
   } = context || {
     isOpen: false, open: () => {}, close: () => {}, toggle: () => {},
   };
+
+  const isSpaceKeyDownRef = useRef(false);
 
   const handleToggle = useCallback(() => {
     if (openOnly) {
@@ -48,10 +52,25 @@ function CollapsibleTrigger({
     if (onKeyDown) {
       onKeyDown(e);
     }
-    if (e.key === 'Enter') {
+    if (e.key === ' ' || e.key === 'Spacebar') {
+      // Prevent scrolling; Space activates on keyup, matching native button behavior.
+      e.preventDefault();
+      isSpaceKeyDownRef.current = true;
+    } else if (e.key === 'Enter') {
       handleToggle();
     }
   }, [onKeyDown, handleToggle]);
+
+  const handleKeyUp = useCallback((e: React.KeyboardEvent) => {
+    if (onKeyUp) {
+      onKeyUp(e);
+    }
+    if ((e.key === ' ' || e.key === 'Spacebar') && isSpaceKeyDownRef.current) {
+      e.preventDefault();
+      isSpaceKeyDownRef.current = false;
+      handleToggle();
+    }
+  }, [onKeyUp, handleToggle]);
 
   return React.createElement(
     tag,
@@ -59,6 +78,7 @@ function CollapsibleTrigger({
       ...props,
       onClick: handleClick,
       onKeyDown: handleKeyDown,
+      onKeyUp: handleKeyUp,
       role: 'button',
       tabIndex: 0,
       'aria-expanded': isOpen,
