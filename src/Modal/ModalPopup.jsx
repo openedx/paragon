@@ -20,6 +20,7 @@ function ModalPopup({
 }) {
   const RootComponent = withPortal ? Portal : React.Fragment;
   const placementOffsetValue = PLACEMENT_OFFSETS[placement] || [0, 10];
+  const popupRef = React.useRef(null);
 
   const popperParams = [
     {
@@ -36,6 +37,12 @@ function ModalPopup({
 
   const handleOnClickOutside = (e) => {
     if (e.type === 'touchstart') {
+      return;
+    }
+
+    // Inside a Shadow DOM, react-focus-on sees the retargeted event.target (the shadow host)
+    // and reports clicks within the popup as outside clicks. composedPath() keeps the real target.
+    if (popupRef.current && e.composedPath?.().includes(popupRef.current)) {
       return;
     }
 
@@ -58,7 +65,7 @@ function ModalPopup({
             onClickOutside={handleOnClickOutside}
           >
             {isOpen && (
-              <div className="pgn__modal-popup__tooltip">
+              <div ref={popupRef} className="pgn__modal-popup__tooltip">
                 {children}
                 {hasArrow && (
                   <div
