@@ -336,6 +336,20 @@ describe('<Pagination />', () => {
       expect(screen.queryAllByRole('button', { name: /^\d+$/ }).length).toEqual(baseProps.pageCount);
     });
 
+    test.each(Object.values(PAGINATION_VARIANTS))(
+      'gives the next and previous buttons their own classes in %s variant',
+      (variant) => {
+        render(<Pagination {...baseProps} variant={variant} />);
+        const nextButton = screen.getByRole('button', { name: new RegExp(PAGINATION_BUTTON_LABEL_NEXT, 'i') });
+        const prevButton = screen.getByRole('button', { name: new RegExp(PAGINATION_BUTTON_LABEL_PREV, 'i') });
+
+        expect(nextButton).toHaveClass('next');
+        expect(nextButton).not.toHaveClass('previous');
+        expect(prevButton).toHaveClass('previous');
+        expect(prevButton).not.toHaveClass('next');
+      },
+    );
+
     it('renders only previous and next buttons in minimal variant', () => {
       render(<Pagination variant="minimal" {...props} />);
       expect(screen.queryAllByRole('button').length).toEqual(2);

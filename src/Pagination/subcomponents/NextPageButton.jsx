@@ -26,7 +26,7 @@ export default function NextPageButton() {
     return (
       <li className={classNames('page-item', { disabled: isDisabled })}>
         <Button
-          className="previous page-link"
+          className="next page-link"
           variant={getPageButtonVariant()}
           aria-label={getAriaLabelForNextButton()}
           tabIndex={isDisabled ? '-1' : undefined}
@@ -51,7 +51,7 @@ export default function NextPageButton() {
         invertColors={invertColors}
         src={getNextButtonIcon()}
         iconAs={Icon}
-        className="previous page-link"
+        className="next page-link"
         aria-label={getAriaLabelForNextButton()}
         tabIndex={isDisabled ? '-1' : undefined}
         onClick={handleNextButtonClick}

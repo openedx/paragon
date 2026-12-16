@@ -119,7 +119,7 @@ exports[`<Pagination /> renders default variant 1`] = `
     >
       <button
         aria-label="Next, Page 2"
-        className="previous page-link btn btn-tertiary"
+        className="next page-link btn btn-tertiary"
         disabled={false}
         onClick={[Function]}
         type="button"
@@ -269,7 +269,7 @@ exports[`<Pagination /> renders with inverse colors 1`] = `
     >
       <button
         aria-label="Next, Page 2"
-        className="previous page-link btn btn-inverse-tertiary"
+        className="next page-link btn btn-inverse-tertiary"
         disabled={false}
         onClick={[Function]}
         type="button"
