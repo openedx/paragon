@@ -101,7 +101,7 @@ and is consumed directly in the application stylesheet:
 
   background-color: var(--catalog-home-page-banner-background-color);
 
-**Rejected alternative: keep ad-hoc SCSS variables with separate docs or
+**Rejected alternative: keep ad-hoc CSS variables with separate docs or
 mandatory per-MFE documentation sites.** Explicitly maintained tables drift
 from stylesheets and duplicate defaults, while mandatory per-repository doc
 sites add unnecessary tooling overhead. Token files in ``tokens/`` work
