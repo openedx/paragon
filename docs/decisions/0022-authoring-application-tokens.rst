@@ -50,7 +50,7 @@ Paragon consumers (MFEs, XBlocks, and other frontend packages)
 will author customizable CSS variables as design tokens in a
 ``tokens/`` directory, compile them into a CSS file imported by the
 application via Paragon CLI tooling, and emit default declarations under
-``:where(:root)``.
+``:where(:root, :host)``.
 
 The decision breaks down into three sub-decisions.
 
@@ -77,21 +77,30 @@ values as inline comments in the generated CSS. Applications import the
 generated CSS file at their stylesheet entrypoint and consume variables
 *without* inline fallbacks.
 
-For example, declaring a token in ``tokens/home-page.toml`` (``.json`` is
+For example, declaring a token in ``tokens/home-page.json`` (``.toml`` is
 equally supported):
 
-.. code-block:: toml
+.. code-block:: json
 
-  [catalog.home-page.banner.background-color]
-  "$type" = "color"
-  "$value" = "{color.gray.500}"
-  "$description" = "Background color of the catalog home page banner."
+  {
+    "catalog": {
+      "home-page": {
+        "banner": {
+          "background-color": {
+            "$type": "color",
+            "$value": "{color.gray.500}",
+            "$description": "Background color of the catalog home page banner."
+          }
+        }
+      }
+    }
+  }
 
 emits:
 
 .. code-block:: css
 
-  :where(:root) {
+  :where(:root, :host) {
     --catalog-home-page-banner-background-color: var(--pgn-color-gray-500); /** Background color of the catalog home page banner. */
   }
 
@@ -100,6 +109,10 @@ and is consumed directly in the application stylesheet:
 .. code-block:: scss
 
   background-color: var(--catalog-home-page-banner-background-color);
+
+.. note::
+  JSON is primarily used to align with the W3C DTCG spec. Paragon's CLI
+  supports both JSON and TOML.
 
 **Rejected alternative: keep ad-hoc CSS variables with separate docs or
 mandatory per-MFE documentation sites.** Explicitly maintained tables drift
@@ -141,36 +154,44 @@ repositories to internal Paragon module paths that may change across upgrades.
 ``themes/<variant>/``, ``apps/<app>/``, and ``index.css``). Reusing it
 directly forces awkward flags and conflates two distinct workflows.
 
-3. Default application tokens emit under ``:where(:root)``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3. Default application tokens emit under ``:where(:root, :host)``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 By default, ``paragon build-app-tokens`` wraps emitted custom-property
-declarations in ``:where(:root)`` rather than ``:root`` or a wrapper class.
-This makes the override cascade with ADR 0021 safe regardless of load order:
+declarations in ``:where(:root, :host)`` rather than ``:root, :host`` or a
+wrapper class. This makes the override cascade with ADR 0021 safe regardless of
+load order:
 
-* Brand packages emit application token overrides on ``:root`` (specificity
-  ``(0, 1, 0)``) inside ``dist/<variant>.min.css``.
-* If an application emits defaults on ``:root``, stylesheet load order
+* Brand packages emit application token overrides on ``:root, :host``
+  (specificity ``(0, 1, 0)``) inside ``dist/<variant>.min.css``.
+* If an application emits defaults on ``:root, :host``, stylesheet load order
   determines the winner — fragile whenever chunks or theme stylesheets load
   dynamically.
 * If an application emits defaults on a wrapper class (e.g., ``.my-mfe``), CSS
   custom property inheritance causes the descendant declaration to *always*
   beat an inherited ``:root`` brand override regardless of specificity or load
   order.
-* Emitting defaults under ``:where(:root)`` (specificity ``(0, 0, 0)``)
-  guarantees that any brand ``:root`` declaration (``(0, 1, 0)``)
+* Emitting defaults under ``:where(:root, :host)`` (specificity ``(0, 0, 0)``)
+  guarantees that any brand ``:root, :host`` declaration (``(0, 1, 0)``)
   unconditionally wins regardless of load order, while application defaults
   apply whenever no override is present.
+* Including ``:host`` alongside ``:root`` allows application token defaults
+  to apply inside Shadow DOM trees (such as XBlocks), where ``:root`` matches
+  nothing. Note that this assumes the brand theme stylesheet (emitting
+  ``:root, :host``) is also loaded in the same Shadow DOM scope; if brand
+  overrides are only loaded on the outer document's ``:root``, a direct
+  ``:host`` declaration inside the Shadow DOM will shadow the inherited
+  outer override (the same inheritance caveat as a wrapper class).
 
 *Implementation note:* Paragon's ``css/custom-variables`` formatter currently
-hardcodes ``:root``, so implementing this requires adding an optional
-``selector`` option (defaulting to ``:root`` to leave ``paragon build-tokens``
-output unchanged).
+hardcodes ``:root, :host``, so implementing this requires adding an optional
+``selector`` option (defaulting to ``:root, :host`` to leave
+``paragon build-tokens`` output unchanged).
 
-**Rejected alternative: emit application defaults under ``:root`` or a wrapper
-class selector.** Emitting on ``:root`` introduces load-order fragility, and
-emitting on a wrapper class breaks ADR 0021 ``:root`` brand overrides via CSS
-custom property inheritance.
+**Rejected alternative: emit application defaults under ``:root, :host`` or a
+wrapper class selector.** Emitting on ``:root, :host`` introduces load-order
+fragility, and emitting on a wrapper class breaks ADR 0021 ``:root`` brand
+overrides via CSS custom property inheritance.
 
 Consequences
 ============
@@ -180,9 +201,10 @@ Consequences
   ``$description`` — mirroring ADR 0021's brand-side ``apps/<app-name>/``
   format — instead of invented inline with duplicated fallbacks.
 
-* **Load-order-independent cascade and theme safety.** ``:where(:root)`` and
-  strict source-only emission ensure brand ``:root`` overrides always win and
-  applications do not clobber runtime ``--pgn-*`` theme variables.
+* **Load-order-independent cascade and theme safety.** ``:where(:root, :host)``
+  and strict source-only emission ensure brand ``:root, :host`` overrides
+  always win and applications do not clobber runtime ``--pgn-*`` theme
+  variables.
 
 * **New public CLI maintenance surface for Paragon.** Paragon commits to
   maintaining and testing ``paragon build-app-tokens``, along with an optional
