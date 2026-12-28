@@ -335,6 +335,11 @@ export default function ColorsPage({ data, pageContext }: IColorsPage) {
 
         <h3>Text</h3>
         <p>
+          Use <code>.text-black</code> and <code>.text-white</code> for the theme’s black and white
+          text colors. The <code>.text-black-50</code> and <code>.text-white-50</code> classes
+          use their semi-transparent variants.
+        </p>
+        <p>
           Color levels 500 and above are accessible on white and 100 level
           backgrounds.
         </p>
