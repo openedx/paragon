@@ -14,6 +14,7 @@
   display: flex;
   width: 100%;
   position: sticky;
+  z-index: var(--pgn-elevation-zindex-sticky);
 
   &.pgn__sticky-top {
     align-self: self-start;
