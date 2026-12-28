@@ -380,7 +380,7 @@ select.form-control {
 
 .pgn__form-label {
   font-size: var(--pgn-typography-form-input-font-size-base);
-  display: inline-block;
+  display: block;
   margin-bottom: .5rem;
 
   &.pgn__form-label-inline {
