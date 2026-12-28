@@ -19,7 +19,8 @@ describe('IconButtonToggle tests', () => {
     const btnAbc = screen.getByTestId('icon-btn-val-abc');
 
     expect(btnAbc).toHaveClass('btn-icon-primary-active');
-    expect(btnAbc).toHaveAttribute('aria-selected', 'true');
+    expect(btnAbc).toHaveAttribute('aria-pressed', 'true');
+    expect(btnAbc).not.toHaveAttribute('aria-selected');
   });
   test('switching activeValue works as expected', async () => {
     const user = userEvent.setup();
@@ -34,21 +35,23 @@ describe('IconButtonToggle tests', () => {
     const btnAbc = screen.getByTestId('icon-btn-val-abc');
 
     expect(btnDef).toHaveClass('btn-icon-primary');
-    expect(btnDef).toHaveAttribute('aria-selected', 'false');
+    expect(btnDef).toHaveAttribute('aria-pressed', 'false');
 
     expect(btnAbc).toHaveClass('btn-icon-primary-active');
-    expect(btnAbc).toHaveAttribute('aria-selected', 'true');
+    expect(btnAbc).toHaveAttribute('aria-pressed', 'true');
+    expect(btnDef).not.toHaveAttribute('aria-selected');
+    expect(btnAbc).not.toHaveAttribute('aria-selected');
 
     await user.click(btnDef);
 
     waitFor(() => {
       expect(btnDef).toHaveClass('btn-icon-primary-active');
-      expect(btnDef).toHaveAttribute('aria-selected', 'false');
+      expect(btnDef).toHaveAttribute('aria-pressed', 'false');
     });
 
     waitFor(() => {
       expect(btnAbc).toHaveClass('btn-icon-primary');
-      expect(btnAbc).toHaveAttribute('aria-selected', 'true');
+      expect(btnAbc).toHaveAttribute('aria-pressed', 'true');
     });
 
     expect(spyChanger).toHaveBeenCalledWith('def');

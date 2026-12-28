@@ -18,7 +18,7 @@ function IconButtonToggle({ activeValue, onChange, children }) {
       return React.cloneElement(iconButton, {
         onClick: () => { onChange(iconButton.props.value); },
         isActive,
-        'aria-selected': isActive,
+        'aria-pressed': isActive,
         'data-testid': `icon-btn-val-${iconButton.props.value}`,
       });
     }),
