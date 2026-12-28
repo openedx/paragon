@@ -84,3 +84,11 @@
     }
   }
 }
+
+.pgn__dropdown-multiselect {
+  width: var(--pgn-size-menu-item-width-base);
+  max-width: 100vw;
+  max-height: var(--pgn-size-menu-base-max-height);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
