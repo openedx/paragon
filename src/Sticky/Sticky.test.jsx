@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import renderer from 'react-test-renderer';
@@ -38,6 +41,15 @@ describe('<Sticky />', () => {
       render(<Sticky offset={offset}>content</Sticky>);
       const sticky = screen.getByText('content');
       expect(sticky.className).toContain(`pgn__sticky-offset--${offset}`);
+    });
+    it('sets the sticky z-index so positioned content scrolls under it', () => {
+      // Jest mocks SCSS imports and jsdom does no layout or stacking, so the
+      // stylesheet itself is the only place this can be asserted.
+      const scss = fs.readFileSync(path.join(__dirname, 'index.scss'), 'utf8');
+      const stickyBlock = scss.match(/\.pgn__sticky \{([\s\S]*?)&\.pgn__sticky-top/);
+      expect(stickyBlock).not.toBeNull();
+      expect(stickyBlock[1]).toContain('position: sticky;');
+      expect(stickyBlock[1]).toContain('z-index: var(--pgn-elevation-zindex-sticky);');
     });
     it('observer is initialized during render and detached during unmount', () => {
       render(<Sticky>content</Sticky>);
