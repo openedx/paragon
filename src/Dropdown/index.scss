@@ -84,3 +84,17 @@
     }
   }
 }
+
+.pgn__dropdown-multiselect {
+  width: var(--pgn-size-menu-item-width-base);
+  max-width: 100vw;
+  max-height: var(--pgn-size-menu-base-max-height);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+
+  // Keep option text readable at the selection limit. The checkbox stays dimmed.
+  .pgn__form-checkbox input:disabled ~ * {
+    color: var(--pgn-color-text-muted);
+    opacity: 1;
+  }
+}

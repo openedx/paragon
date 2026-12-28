@@ -5,6 +5,7 @@ components:
 - Dropdown
 - DropdownItem
 - DropdownMenu
+- DropdownMultiSelect
 - DropdownButton
 - DropdownToggle
 - DropdownHeader
@@ -121,3 +122,82 @@ You can use `Dropdown.Toggle` with [IconButton](/components/iconbutton) componen
   </Dropdown.Menu>
 </Dropdown>
 ```
+
+## Select multiple options
+
+`Dropdown.MultiSelect` combines a toggle and a group of checkboxes. Give each option a unique string `value` and a `label`. Keep the selected values in the parent. The `onChange(values, changedOption)` callback supplies the full selection, including values hidden by a search.
+
+Open the dropdown with Enter, Space or Arrow Down. Use Tab and Shift+Tab to move between controls, Space to check or uncheck a choice, and Escape to return to the toggle.
+
+```jsx live
+() => {
+  const [selected, setSelected] = useState([]);
+  return (
+    <Dropdown.MultiSelect
+      id="course-status"
+      label="Status"
+      options={[
+        { value: 'draft', label: 'Draft' },
+        { value: 'live', label: 'Published' },
+        { value: 'archived', label: 'Archived' },
+      ]}
+      selectedValues={selected}
+      onChange={values => setSelected(values)}
+    />
+  );
+}
+```
+
+### Search and selection limits
+
+Set `isSearchable` to filter by label or description. At a selection limit, `disableUnselected` leaves checked options available for removal.
+
+```jsx live
+() => {
+  const [selected, setSelected] = useState(['lake']);
+  return (
+    <Dropdown.MultiSelect
+      id="campus-filter"
+      label="Campuses"
+      iconBefore={FilterList}
+      hideCaret
+      isSearchable
+      options={[
+        { value: 'lake', label: 'Lake', description: 'Main campus' },
+        { value: 'hill', label: 'Hill', description: 'North campus' },
+        { value: 'river', label: 'River', description: 'West campus' },
+      ]}
+      selectedValues={selected}
+      onChange={values => setSelected(values)}
+      disableUnselected={selected.length >= 2}
+    />
+  );
+}
+```
+
+### Grouped choices
+
+Give related choices the same `group` label. Each group uses the first visible choice's optional `groupIcon`.
+
+```jsx live
+() => {
+  const [selected, setSelected] = useState([]);
+  return (
+    <Dropdown.MultiSelect
+      id="organization-type"
+      label="Organizations"
+      options={[
+        { value: 'college', label: 'College', group: 'Education', groupIcon: School },
+        { value: 'university', label: 'University', group: 'Education', groupIcon: School },
+        { value: 'company', label: 'Company', group: 'Industry', groupIcon: Business },
+      ]}
+      selectedValues={selected}
+      onChange={values => setSelected(values)}
+    />
+  );
+}
+```
+
+### Migrating a custom filter
+
+For an Admin Console `MultipleChoiceFilter`, map the choice's display name to `label` and group name to `group`. Pass the filter's values as `selectedValues` and adapt `onChange` to call `setFilter`. For remote results, supply `onSearchChange(query)` to handle searches in the app. It enables the search field and skips local filtering. Update `options` with the latest page and `totalCount` with the total number of matches. Keep selections from other pages in `selectedValues`.

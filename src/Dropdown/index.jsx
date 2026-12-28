@@ -5,6 +5,7 @@ import BaseDropdown from 'react-bootstrap/Dropdown';
 import DropdownMenu from 'react-bootstrap/DropdownMenu';
 import BaseDropdownItem from 'react-bootstrap/DropdownItem';
 import BaseDropdownToggle from 'react-bootstrap/DropdownToggle';
+import DropdownMultiSelect from './DropdownMultiSelect';
 import Button from '../Button';
 import IconButton from '../IconButton';
 
@@ -134,6 +135,7 @@ Dropdown.Item.defaultProps = {
 
 Dropdown.Toggle = DropdownToggle;
 Dropdown.Menu = DropdownMenu;
+Dropdown.MultiSelect = DropdownMultiSelect;
 Dropdown.Header = BaseDropdown.Header;
 Dropdown.Divider = BaseDropdown.Divider;
 

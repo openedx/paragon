@@ -104,6 +104,7 @@ export {
 } from './Carousel';
 // @ts-ignore: has yet to be converted to TypeScript
 export { default as Layout, Col, Row } from './Layout';
+export { default as DropdownMultiSelect } from './Dropdown/DropdownMultiSelect';
 export {
   default as Dropdown,
   DropdownToggle,
