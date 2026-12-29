@@ -45,7 +45,25 @@ describe('<Breadcrumb />', () => {
     );
     const listItems = screen.queryAllByRole('listitem');
     expect(listItems.length).toBe(baseProps.links.length);
-    expect(screen.getAllByRole('presentation').length).toBe(2);
+    expect(screen.getAllByText('/').length).toBe(2);
+  });
+
+  it.each([
+    ['default', undefined],
+    ['custom', <span>/</span>],
+  ])('hides %s spacers from assistive technology and keeps the list valid', (_, spacer) => {
+    render(<Breadcrumb {...baseProps} activeLabel="Current Page" spacer={spacer} />);
+    const listItems = screen.getAllByRole('listitem');
+    const spacers = Array.from(screen.getByRole('list').children)
+      .filter(child => !listItems.includes(child as HTMLElement));
+
+    expect(spacers.length).toBe(baseProps.links.length);
+    spacers.forEach(item => {
+      expect(item.tagName).toBe('LI');
+      expect(item).toHaveAttribute('aria-hidden', 'true');
+      // Any role other than `listitem` makes the item an invalid child of the list.
+      expect(item).not.toHaveAttribute('role');
+    });
   });
 
   it('fires the passed in click handler', async () => {

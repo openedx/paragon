@@ -52,7 +52,7 @@ function Breadcrumb({
             </li>
             {(activeLabel || ((i + 1) < linkCount))
               && (
-              <li className="list-inline-item" role="presentation">
+              <li className="list-inline-item" aria-hidden="true">
                 {spacer || <Icon src={ChevronRight} id={`spacer-${i}`} />}
               </li>
               )}
