@@ -1,6 +1,11 @@
 import { defineMessages } from 'react-intl';
 
 const messages = defineMessages({
+  label: {
+    id: 'pgn.Dropzone.DefaultContent.label',
+    defaultMessage: 'Drag and drop your file here or click to upload.',
+    description: 'A text that appears as a label for input of Dropzone component.',
+  },
   uploadError: {
     id: 'dropzone.Dropzone.uploadError',
     defaultMessage: 'A problem occured while uploading your file. Please try again.',

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 import { getTypesString, formatBytes } from './utils';
 import messages from './messages';
 import Icon from '../Icon';
@@ -48,13 +48,7 @@ function DefaultContent({ accept, minSize, maxSize }) {
       <div className="pgn__dropzone__upload-icon-wrapper">
         <Icon src={FileUpload} className="pgn__dropzone__upload-icon" />
       </div>
-      <p>
-        <FormattedMessage
-          id="pgn.Dropzone.DefaultContent.label"
-          description="A text that appears as a label for input of Dropzone component."
-          defaultMessage="Drag and drop your file here or click to upload."
-        />
-      </p>
+      <p>{intl.formatMessage(messages.label)}</p>
       {[accept, minSize, maxSize].some(value => value) && (
         <p className="pgn__dropzone__upload-restriction-message">
           {getFileRestrictionMessage()}

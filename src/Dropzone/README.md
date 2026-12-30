@@ -23,6 +23,10 @@ Each example below implements such a function.
 
 **Note** that `Dropzone` does not render file after successful upload, you will have to provide that logic yourself depending on which type of file has been uploaded, see [this example](#with-file-preview).
 
+## Accessibility
+
+The drop zone and its file input are named "Drag and drop your file here or click to upload." by default. Use the `aria-label` prop to say what the file is for, for example when you use `inputComponent` or have several drop zones on a page.
+
 ## Basic Usage
 Drag and drop a file to begin uploading, only one file at a time is allowed, no other validation is done.
 
@@ -197,7 +201,7 @@ Accepts only .png files with size between 1MB and 20MB, renders custom validatio
 
 ## With custom look
 
-Use `inputComponent` prop to override default view of `Dropzone`.
+Use `inputComponent` prop to override default view of `Dropzone`, and `aria-label` to describe it to screen reader users.
 
 ```jsx live
 () => {
@@ -219,6 +223,7 @@ Use `inputComponent` prop to override default view of `Dropzone`.
       onProcessUpload={handleProcessUpload}
       onUploadProgress={(percent) => console.log(percent)}
       inputComponent={MyInputComponent}
+      aria-label="Upload a file"
     />
   )
 }

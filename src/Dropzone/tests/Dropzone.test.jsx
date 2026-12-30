@@ -71,6 +71,20 @@ describe('<Dropzone />', () => {
     expect(tree).toMatchSnapshot();
   });
 
+  it('names the drop zone and its file input', () => {
+    render(<DropzoneWrapper />);
+    const name = 'Drag and drop your file here or click to upload.';
+    const dropzone = screen.getByRole('group', { name });
+    expect(dropzone).toHaveAttribute('tabindex', '0');
+    expect(screen.getByLabelText(name, { selector: 'input' })).toHaveAttribute('type', 'file');
+  });
+
+  it('uses aria-label as the name of the drop zone and its file input', () => {
+    render(<DropzoneWrapper aria-label="Upload a course" inputComponent={<p>Custom content</p>} />);
+    expect(screen.getByRole('group', { name: 'Upload a course' })).toHaveTextContent('Custom content');
+    expect(screen.getByLabelText('Upload a course', { selector: 'input' })).toHaveAttribute('type', 'file');
+  });
+
   it('call onProcessUpload func if file passes validation', async () => {
     const processUpload = jest.fn();
     render(<DropzoneWrapper onProcessUpload={processUpload} />);

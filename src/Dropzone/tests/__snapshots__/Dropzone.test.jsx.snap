@@ -2,6 +2,7 @@
 
 exports[`<Dropzone /> successfully renders 1`] = `
 <div
+  aria-label="Drag and drop your file here or click to upload."
   className="pgn__dropzone"
   data-testid="dropzone-container"
   onBlur={[Function]}
@@ -12,10 +13,11 @@ exports[`<Dropzone /> successfully renders 1`] = `
   onDrop={[Function]}
   onFocus={[Function]}
   onKeyDown={[Function]}
-  role="presentation"
+  role="group"
   tabIndex={0}
 >
   <input
+    aria-label="Drag and drop your file here or click to upload."
     multiple={false}
     onChange={[Function]}
     onClick={[Function]}

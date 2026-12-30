@@ -16,6 +16,7 @@ function Dropzone({
   className, accept, minSize, maxSize, validator,
   errorMessages, progressVariant, inputComponent,
   onProcessUpload, onUploadProgress, onUploadCancel,
+  'aria-label': ariaLabel,
   ...props
 }) {
   const [isMultipleDragged, setIsMultipleDragged] = useState(false);
@@ -24,6 +25,7 @@ function Dropzone({
   const [fileName, setFileName] = useState(undefined);
   const [controller, setController] = useState(undefined);
   const intl = useIntl();
+  const label = ariaLabel || intl.formatMessage(messages.label);
 
   const {
     uploadError: uploadErrorMsg,
@@ -178,6 +180,9 @@ function Dropzone({
     <div
       data-testid="dropzone-container"
       {...getRootProps({
+        // Not "button": the drop zone contains the file input, and can contain other controls.
+        role: 'group',
+        'aria-label': label,
         className: classNames('pgn__dropzone', className, {
           'pgn__dropzone-validation-error': isMultipleDragged || errors.length > 0 || isDragReject,
           'pgn__dropzone-active': isDragActive && !isDragReject,
@@ -185,7 +190,7 @@ function Dropzone({
       })}
       {...props}
     >
-      <input {...getInputProps()} />
+      <input {...getInputProps({ 'aria-label': label })} />
       <div className="d-flex flex-column justify-content-around align-items-center w-100">
         {renderContent()}
       </div>
@@ -194,6 +199,7 @@ function Dropzone({
 }
 
 Dropzone.defaultProps = {
+  'aria-label': undefined,
   className: undefined,
   accept: undefined,
   maxSize: Infinity,
@@ -213,6 +219,11 @@ Dropzone.defaultProps = {
 };
 
 Dropzone.propTypes = {
+  /**
+   * Accessible name of the drop zone and its file input.
+   * Defaults to the instructions in the default view, "Drag and drop your file here or click to upload."
+   */
+  'aria-label': PropTypes.string,
   /** Specifies class name to append to the base element. */
   className: PropTypes.string,
   /**
