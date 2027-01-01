@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 import { selectColumn } from '../utils/getVisibleColumns';
 import CardView, { DEFAULT_SKELETON_CARD_COUNT } from '../CardView';
 import DataTableContext from '../DataTableContext';
@@ -59,9 +60,11 @@ function Card({ name }) {
 // eslint-disable-next-line react/prop-types
 function CardViewWrapper({ value = instance, ...props }) {
   return (
-    <DataTableContext.Provider value={value}>
-      <CardView CardComponent={Card} {...props} />
-    </DataTableContext.Provider>
+    <IntlProvider locale="en" messages={{}}>
+      <DataTableContext.Provider value={value}>
+        <CardView CardComponent={Card} {...props} />
+      </DataTableContext.Provider>
+    </IntlProvider>
   );
 }
 

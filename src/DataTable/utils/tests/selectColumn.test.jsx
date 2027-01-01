@@ -1,7 +1,8 @@
 import React from 'react';
 import {
-  act, waitFor, render, fireEvent,
+  act, waitFor, render, fireEvent, screen,
 } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 
 import '@testing-library/jest-dom';
 import { selectColumn } from '../getVisibleColumns';
@@ -44,9 +45,11 @@ const mockDataTableContextValue = {
 // eslint-disable-next-line react/prop-types
 function RenderCellWithTestWrapper({ children, contextValue }) {
   return (
-    <DataTableContext.Provider value={contextValue}>
-      {children}
-    </DataTableContext.Provider>
+    <IntlProvider locale="en" messages={{}}>
+      <DataTableContext.Provider value={contextValue}>
+        {children}
+      </DataTableContext.Provider>
+    </IntlProvider>
   );
 }
 
@@ -62,13 +65,14 @@ describe('selectColumn', () => {
     };
 
     const renderWithTestWrapper = (contextValue) => render(
-
-      <DataTableContext.Provider value={contextValue}>
-        <Header
-          getToggleAllPageRowsSelectedProps={() => toggleRowsSelectedProps}
-          getToggleAllRowsSelectedProps={() => toggleRowsSelectedProps}
-        />
-      </DataTableContext.Provider>,
+      <IntlProvider locale="en" messages={{}}>
+        <DataTableContext.Provider value={contextValue}>
+          <Header
+            getToggleAllPageRowsSelectedProps={() => toggleRowsSelectedProps}
+            getToggleAllRowsSelectedProps={() => toggleRowsSelectedProps}
+          />
+        </DataTableContext.Provider>
+      </IntlProvider>,
     );
 
     it('should render the CheckboxControl when isSelectable is true and maxSelectedRows is not reached', () => {
@@ -79,6 +83,15 @@ describe('selectColumn', () => {
       const checkbox = queryByTestId('datatable-select-column-checkbox-header');
 
       expect(checkbox).toBeInTheDocument();
+    });
+
+    it('should render CheckboxControl with translated aria-label and preserve title', () => {
+      renderWithTestWrapper({});
+
+      const checkbox = screen.getByRole('checkbox', { name: 'Select all rows on this page' });
+      expect(checkbox).toHaveAttribute('aria-label', 'Select all rows on this page');
+      expect(checkbox).toHaveAttribute('title', 'Toggle All Rows Selected');
+      expect(checkbox).toHaveAttribute('data-testid', 'datatable-select-column-checkbox-header');
     });
 
     it('should render CheckboxControl when maxSelectedRows has a value and isSelectable is not provided', () => {
@@ -135,6 +148,8 @@ describe('selectColumn', () => {
 
       const checkbox = queryByTestId('datatable-select-column-checkbox-cell');
       expect(checkbox).toBeDisabled();
+      expect(checkbox).toHaveAttribute('aria-label', 'Select row 2');
+      expect(checkbox).toHaveAttribute('title', 'Toggle Row Selected');
     });
     it('Should not disable the cell when the cell is checked, isSelectable is true and maxSelectedRows has passed the limit', () => {
       const [row1] = mockDataTableContextValue.rows;
@@ -147,6 +162,8 @@ describe('selectColumn', () => {
 
       const checkbox = queryByTestId('datatable-select-column-checkbox-cell');
       expect(checkbox).not.toBeDisabled();
+      expect(checkbox).toHaveAttribute('aria-label', 'Select row 1');
+      expect(checkbox).toHaveAttribute('title', 'Toggle Row Selected');
     });
 
     it('Should call onMaxSelectedRows callback when isSelectable is true and maxSelectedRows has passed the limit', async () => {

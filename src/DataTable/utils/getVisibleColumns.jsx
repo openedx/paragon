@@ -1,7 +1,9 @@
 import React, { useMemo, useContext, useEffect } from 'react';
+import { useIntl } from 'react-intl';
 
 import { CheckboxControl } from '../../Form';
 import DataTableContext from '../DataTableContext';
+import messages from '../messages';
 import useConvertIndeterminateProp from './useConvertIndeterminateProp';
 
 export const selectColumn = {
@@ -12,6 +14,7 @@ export const selectColumn = {
   // Proptypes disabled as these props are passed in separately
   /* eslint-disable-next-line react/prop-types */
   Header: ({ getToggleAllPageRowsSelectedProps, getToggleAllRowsSelectedProps, page }) => {
+    const intl = useIntl();
     const { isSelectable, maxSelectedRows } = useContext(DataTableContext);
     const toggleRowsSelectedProps = useMemo(
       () => {
@@ -32,6 +35,7 @@ export const selectColumn = {
       <div className="pgn__data-table__controlled-select">
         <CheckboxControl
           {...updatedProps}
+          aria-label={intl.formatMessage(messages.selectAllRowsOnPage)}
           data-testid="datatable-select-column-checkbox-header"
         />
       </div>
@@ -42,6 +46,7 @@ export const selectColumn = {
   // Proptypes disabled as this prop is passed in separately
   /* eslint-disable react/prop-types */
   Cell: ({ row }) => {
+    const intl = useIntl();
     const {
       isSelectable, maxSelectedRows, onMaxSelectedRows, state: { selectedRowIds, selectedRowsOrdered },
     } = useContext(DataTableContext);
@@ -64,6 +69,7 @@ export const selectColumn = {
       <div className="pgn__data-table__controlled-select">
         <CheckboxControl
           {...updatedProps}
+          aria-label={intl.formatMessage(messages.selectRow, { rowId: row.id })}
           disabled={disableCheck}
           data-testid="datatable-select-column-checkbox-cell"
         />
