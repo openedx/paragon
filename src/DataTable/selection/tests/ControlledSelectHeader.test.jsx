@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { IntlProvider } from 'react-intl';
 
 import ControlledSelectHeader from '../ControlledSelectHeader';
 import DataTable from '../..';
@@ -18,10 +19,12 @@ function DataTableContextChild() {
 // eslint-disable-next-line react/prop-types
 function ControlledSelectHeaderWrapper({ tableProps, selectProps, ...rest }) {
   return (
-    <DataTable {...tableProps}>
-      <ControlledSelectHeader {...selectProps} {...rest} />
-      <DataTableContextChild />
-    </DataTable>
+    <IntlProvider locale="en" messages={{}}>
+      <DataTable {...tableProps}>
+        <ControlledSelectHeader {...selectProps} {...rest} />
+        <DataTableContextChild />
+      </DataTable>
+    </IntlProvider>
   );
 }
 
@@ -91,6 +94,7 @@ describe('<ControlledSelectHeader />', () => {
     const isIndeterminate = true;
     mockToggleAllPageRowsSelectedProps.mockReturnValue({
       indeterminate: isIndeterminate,
+      title: 'Toggle All Current Page Rows Selected',
     });
     const selectProps = { rows };
     const newTableProps = {
@@ -103,7 +107,22 @@ describe('<ControlledSelectHeader />', () => {
     };
     render(<ControlledSelectHeaderWrapper tableProps={newTableProps} selectProps={selectProps} />);
 
-    const checkbox = screen.getByRole('checkbox');
+    const checkbox = screen.getByRole('checkbox', { name: 'Select all rows on this page' });
+    expect(checkbox).toHaveAttribute('aria-label', 'Select all rows on this page');
+    expect(checkbox).toHaveAttribute('title', 'Toggle All Current Page Rows Selected');
     expect(checkbox.indeterminate).toEqual(isIndeterminate);
+  });
+
+  it('renders a translated aria-label even when title is provided', () => {
+    mockToggleAllPageRowsSelectedProps.mockReturnValue({
+      checked: false,
+      indeterminate: false,
+      title: 'Toggle All Current Page Rows Selected',
+    });
+    render(<ControlledSelectHeaderWrapper tableProps={tableProps} selectProps={{ rows }} />);
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Select all rows on this page' });
+    expect(checkbox).toHaveAttribute('aria-label', 'Select all rows on this page');
+    expect(checkbox).toHaveAttribute('title', 'Toggle All Current Page Rows Selected');
   });
 });

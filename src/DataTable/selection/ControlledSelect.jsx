@@ -1,9 +1,11 @@
 import React, { useContext, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
 
 import { CheckboxControl } from '../../Form';
 import DataTableContext from '../DataTableContext';
 import useConvertIndeterminateProp from '../utils/useConvertIndeterminateProp';
+import messages from '../messages';
 
 import {
   deleteSelectedRowAction,
@@ -11,6 +13,7 @@ import {
 } from './data/actions';
 
 function ControlledSelect({ row }) {
+  const intl = useIntl();
   const {
     itemCount,
     controlledTableSelections: [, dispatch],
@@ -33,6 +36,7 @@ function ControlledSelect({ row }) {
     <div className="pgn__data-table__controlled-select">
       <CheckboxControl
         {...updatedProps}
+        aria-label={intl.formatMessage(messages.selectRow, { rowId: row.id })}
         onChange={toggleSelected}
       />
     </div>

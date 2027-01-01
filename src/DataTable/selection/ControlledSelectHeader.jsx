@@ -1,8 +1,10 @@
 import React, { useContext, useMemo, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
 
 import { CheckboxControl } from '../../Form';
 import DataTableContext from '../DataTableContext';
+import messages from '../messages';
 
 import {
   clearPageSelectionAction,
@@ -10,6 +12,7 @@ import {
 } from './data/actions';
 
 function ControlledSelectHeader({ rows }) {
+  const intl = useIntl();
   const {
     itemCount,
     controlledTableSelections: [, dispatch],
@@ -43,6 +46,7 @@ function ControlledSelectHeader({ rows }) {
     <div className="pgn__data-table__controlled-select">
       <CheckboxControl
         {...toggleAllPageRowsSelectedProps}
+        aria-label={intl.formatMessage(messages.selectAllRowsOnPage)}
         onChange={toggleAllPageRowsSelected}
       />
     </div>
